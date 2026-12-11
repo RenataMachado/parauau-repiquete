@@ -9,8 +9,6 @@ Renata Karoline Ruela Machado · RM 575149 · Turma 1TIAPR2026 · entrega indivi
 > subida repentina do nível de um rio.
 > Aqui, o aviso que chega antes da água.
 
-Vídeo integrador (7 min): https://youtu.be/oDeQlmFog1Y
-
 ---
 
 ## 1. Resumo

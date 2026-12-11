@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Parauau Repiquete - Renata Karoline Ruela Machado RM 575149",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrassom", "top": -160, "left": -90, "attrs": { "distance": "300" } },
+    { "type": "wokwi-potentiometer", "id": "chuva", "top": -150, "left": 140, "attrs": {} },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "termistor", "top": -150, "left": 300, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_verde", "top": 10, "left": 230, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_amarelo", "top": 10, "left": 280, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_vermelho", "top": 10, "left": 330, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r_verde", "top": 100, "left": 215, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_amarelo", "top": 100, "left": 265, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_vermelho", "top": 100, "left": 315, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 150, "left": 380, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-pushbutton", "id": "botao", "top": 220, "left": -170, "attrs": { "color": "blue" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "ultrassom:VCC", "esp:5V", "red", [] ],
+    [ "ultrassom:GND", "esp:GND.1", "black", [] ],
+    [ "ultrassom:TRIG", "esp:5", "orange", [] ],
+    [ "ultrassom:ECHO", "esp:18", "purple", [] ],
+
+    [ "chuva:VCC", "esp:3V3", "red", [] ],
+    [ "chuva:GND", "esp:GND.2", "black", [] ],
+    [ "chuva:SIG", "esp:34", "blue", [] ],
+
+    [ "termistor:VCC", "esp:3V3", "red", [] ],
+    [ "termistor:GND", "esp:GND.2", "black", [] ],
+    [ "termistor:OUT", "esp:35", "white", [] ],
+
+    [ "esp:25", "r_verde:1", "green", [] ],
+    [ "r_verde:2", "led_verde:A", "green", [] ],
+    [ "led_verde:C", "esp:GND.3", "black", [] ],
+
+    [ "esp:26", "r_amarelo:1", "gold", [] ],
+    [ "r_amarelo:2", "led_amarelo:A", "gold", [] ],
+    [ "led_amarelo:C", "esp:GND.3", "black", [] ],
+
+    [ "esp:27", "r_vermelho:1", "red", [] ],
+    [ "r_vermelho:2", "led_vermelho:A", "red", [] ],
+    [ "led_vermelho:C", "esp:GND.3", "black", [] ],
+
+    [ "esp:23", "buzzer:2", "orange", [] ],
+    [ "buzzer:1", "esp:GND.3", "black", [] ],
+
+    [ "esp:4", "botao:1.l", "blue", [] ],
+    [ "botao:2.l", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

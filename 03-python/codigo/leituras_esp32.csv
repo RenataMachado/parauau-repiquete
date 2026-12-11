@@ -1,0 +1,15 @@
+# Parauau Repiquete - alerta de cheia
+# Copiado do Monitor Serial do ESP32 (Wokwi / PlatformIO), entrega de AICSS
+tempo_s,nivel_m,chuva_mmh,status,origem
+0,1.18,0.0,NORMAL,sensor
+600,1.21,2.0,NORMAL,sensor
+1200,1.35,12.0,ATENCAO,sensor
+1800,1.62,18.0,ATENCAO,sensor
+2400,2.04,22.0,CRITICO,sensor
+3000,2.41,25.0,CRITICO,sensor
+3600,,27.0,ATENCAO,falha_sensor
+4200,9.80,27.0,CRITICO,sensor
+4800,2.95,14.0,NORMAL,sensor
+5400,3.12,8.0,CRITICO,sensor
+6000,2.80,abc,CRITICO,sensor
+6600,2.52,6.0,ATENCAO,sensor

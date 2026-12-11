@@ -1,0 +1,95 @@
+Parauaú Repiquete - alerta de cheia para comunidades ribeirinhas
+
+=== CENÁRIOS DE DEMONSTRAÇÃO ===
+
+1. Dia comum, rio na calha
+   10/11/2026 08:00 | nível 1.20 m | chuva 2.0 mm/h
+   Situação: NORMAL (luz verde) | motivo: regras de nível e chuva
+   Orientação: Sem risco no momento. Acompanhe o sinaleiro verde da ponte.
+   Nenhum aviso enviado (3 famílias cadastradas).
+
+2. Chuva forte na cabeceira, rio ainda baixo
+   13/11/2026 18:00 | nível 1.60 m | chuva 18.0 mm/h
+   Situação: ATENÇÃO (luz amarela) | motivo: regras de nível e chuva
+   Orientação: Prepare-se: separe documentos e remédios, e planeje a retirada de animais e equipamentos.
+   Aviso para 3 famílias (*******4567, *******0912, *******2233):
+      "[Parauaú Repiquete] Ponte da comunidade: ATENÇÃO. Prepare-se: separe documentos e remédios, e planeje a retirada de animais e equipamentos."
+
+3. Rio alto e chuva forte
+   14/11/2026 22:00 | nível 2.40 m | chuva 25.0 mm/h
+   Situação: CRÍTICO (luz vermelha + buzzer) | motivo: regras de nível e chuva
+   Orientação: Vá agora para um local alto, com sua família e animais. Em emergência, ligue 199 (Defesa Civil).
+   Aviso para 3 famílias (*******4567, *******0912, *******2233):
+      "[Parauaú Repiquete] Ponte da comunidade: CRÍTICO. Vá agora para um local alto, com sua família e animais. Em emergência, ligue 199 (Defesa Civil)."
+
+4. Rio acima da cota crítica
+   16/11/2026 08:30 | nível 3.05 m | chuva 4.0 mm/h
+   Situação: CRÍTICO (luz vermelha + buzzer) | motivo: regras de nível e chuva
+   Orientação: Vá agora para um local alto, com sua família e animais. Em emergência, ligue 199 (Defesa Civil).
+   Aviso para 3 famílias (*******4567, *******0912, *******2233):
+      "[Parauaú Repiquete] Ponte da comunidade: CRÍTICO. Vá agora para um local alto, com sua família e animais. Em emergência, ligue 199 (Defesa Civil)."
+
+=== LEITURAS DO ESP32: leituras_esp32.csv ===
+    tempo |  nível |  chuva | ESP32    | Python   | confere
+        0 |  1.18 m |  0.0 | NORMAL   | NORMAL   | sim
+      600 |  1.21 m |  2.0 | NORMAL   | NORMAL   | sim
+     1200 |  1.35 m | 12.0 | ATENÇÃO  | ATENÇÃO  | sim
+     1800 |  1.62 m | 18.0 | ATENÇÃO  | ATENÇÃO  | sim
+     2400 |  2.04 m | 22.0 | CRÍTICO  | ATENÇÃO  | NÃO
+     3000 |  2.41 m | 25.0 | CRÍTICO  | CRÍTICO  | sim
+     4800 |  2.95 m | 14.0 | NORMAL   | CRÍTICO  | NÃO
+     5400 |  3.12 m |  8.0 | CRÍTICO  | CRÍTICO  | sim
+     6600 |  2.52 m |  6.0 | ATENÇÃO  | ATENÇÃO  | sim
+   Aceitas: 9 | recusadas: 3 | divergências de status: 2
+   linha 8: o arquivo diz CRÍTICO, mas as regras dão ATENÇÃO
+   linha 10: nível '': não é um número
+   linha 11: nível '9.80': fora da faixa permitida (0.0 a 6.0)
+   linha 12: o arquivo diz NORMAL, mas as regras dão CRÍTICO
+   linha 14: chuva 'abc': não é um número
+   Maior nível válido no arquivo: 3.12 m -> CRÍTICO
+   Orientação: Vá agora para um local alto, com sua família e animais. Em emergência, ligue 199 (Defesa Civil).
+
+=== TESTES DE SEGURANÇA ===
+
+Teste 1 - entrada inválida (proteção: validação e limite de valores)
+   esperado: aceitar só número entre 0.0 e 6.0 m
+   nível digitado 'abc' -> RECUSADO (não é um número)
+   nível digitado '-2' -> RECUSADO (fora da faixa permitida (0.0 a 6.0))
+   nível digitado '15' -> RECUSADO (fora da faixa permitida (0.0 a 6.0))
+   nível digitado '2,4' -> aceito: 2.4 m
+
+Teste 2 - medição incorreta (proteção: detecção de salto impossível)
+   anterior 1,20 m -> agora 4,80 m em 10 min, sem chuva
+   esperado: não disparar CRÍTICO | obtido: ATENÇÃO | salto de 3.60 m em 10 min (limite 0.50 m); aguardando confirmação na próxima medição
+   caso A, próxima leitura 1,22 m -> NORMAL (era defeito: o sensor voltou ao normal)
+   caso B, próxima leitura 4,85 m -> CRÍTICO (subida confirmada por duas medições seguidas; vale a regra de nível e chuva)
+
+Teste 3 - alteração indevida de valores (proteção: lacre digital HMAC)
+   esperado: a leitura alterada não confere no lacre e não gera orientação
+   leitura original: nível 1.2 m | lacre confere? True
+   alguém mudou o nível para 0,50 m | lacre confere? False
+   original  -> NORMAL: Sem risco no momento. Acompanhe o sinaleiro verde da ponte.
+   adulterada -> Leitura DESCARTADA: o lacre não confere (dado alterado). Nenhuma orientação foi emitida.
+
+Teste 4 - exposição de dados do cidadão (proteção: mascaramento)
+   esperado: nenhum nome ou telefone completo na tela
+   M. A.    telefone *******4567
+   J. B.    telefone *******0912
+   A. P.    telefone *******2233
+   a mensagem de aviso é igual para todos e não leva nome nem endereço
+
+Teste 5 - arquivo vindo do ESP32 (proteção: conferência linha a linha)
+   esperado: recusar linhas inválidas e avisar quando o status do arquivo discorda das regras
+   9 leituras aceitas, 5 problemas encontrados
+   linha 8: o arquivo diz CRÍTICO, mas as regras dão ATENÇÃO -> aceita com aviso
+   linha 10: nível '': não é um número -> RECUSADA
+   linha 11: nível '9.80': fora da faixa permitida (0.0 a 6.0) -> RECUSADA
+   linha 12: o arquivo diz NORMAL, mas as regras dão CRÍTICO -> aceita com aviso
+   linha 14: chuva 'abc': não é um número -> RECUSADA
+
+=== HISTÓRICO: Ponte da comunidade (comunidade ribeirinha do Vale do Ribeira) ===
+   10/11/2026 08:00 | 1.20 m |   2.0 mm/h | NORMAL   | lacre ok
+   13/11/2026 18:00 | 1.60 m |  18.0 mm/h | ATENÇÃO  | lacre ok
+   14/11/2026 22:00 | 2.40 m |  25.0 mm/h | CRÍTICO  | lacre ok
+   16/11/2026 08:30 | 3.05 m |   4.0 mm/h | CRÍTICO  | lacre ok
+   Total: 4 leituras | {'NORMAL': 1, 'ATENÇÃO': 1, 'CRÍTICO': 2} | maior nível válido: 3.05 m | suspeitas: 0

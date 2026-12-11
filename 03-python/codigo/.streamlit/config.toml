@@ -1,0 +1,8 @@
+# Tema com as cores da capa do relatório
+[theme]
+base = "dark"
+primaryColor = "#E3C48B"
+backgroundColor = "#0A1F23"
+secondaryBackgroundColor = "#0F3135"
+textColor = "#EAF2EF"
+font = "sans serif"

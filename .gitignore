@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Modelos e artefatos gerados
+*.joblib
+*.pkl
+*.h5
+
+# Segredos: nunca versionar
+.env
+.env.*
+*.pem
+*.key
+credentials
+config.local.*
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# PlatformIO
+.pio/

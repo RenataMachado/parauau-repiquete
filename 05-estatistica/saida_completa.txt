@@ -1,0 +1,208 @@
+
+==============================================================================
+ITEM 01   BASE DE DADOS
+==============================================================================
+Arquivo lido: base_parauau_repiquete_sibh.csv
+Período: 11/05/2024 a 17/11/2026
+Dias de calendário no arquivo: 921
+Dias com nível medido:         620
+Dias com chuva medida:         843
+
+Primeiras linhas:
+            nivel_m  chuva_local_mm
+data                               
+2024-05-11     0.32             0.0
+2024-05-12     0.29             0.0
+2024-05-13     0.23             0.0
+2024-05-14     0.24             2.4
+2024-05-15     0.34             NaN
+
+Valores ausentes por coluna:
+nivel_m           301
+chuva_local_mm     78
+dtype: int64
+
+Variável discreta construída: dias por semana com o rio em 2.29 m ou acima
+Semanas completas, com os sete dias medidos: 80 de 133
+
+==============================================================================
+ITEM 02a   TABELA DE DISTRIBUIÇÃO DE FREQUÊNCIAS, VARIÁVEL DISCRETA
+==============================================================================
+Variável: dias por semana com o rio na cota de atenção (2,29 m) ou acima
+Tipo: quantitativa discreta, porque é uma contagem de dias, de 0 a 7
+Unidade de observação: a semana. n = 80 semanas completas
+
+ dias na semana  fi  fr (%)  Fi  Fr (%)
+              0  41   51.25  41   51.25
+              1   9   11.25  50   62.50
+              2   8   10.00  58   72.50
+              3   4    5.00  62   77.50
+              4   1    1.25  63   78.75
+              5   4    5.00  67   83.75
+              6   3    3.75  70   87.50
+              7  10   12.50  80  100.00
+
+Total: 80 semanas
+
+==============================================================================
+ITEM 02b   TABELA DE DISTRIBUIÇÃO DE FREQUÊNCIAS, VARIÁVEL CONTÍNUA
+==============================================================================
+Variável: nível diário do rio Jacupiranga, em metros
+Tipo: quantitativa contínua, porque pode assumir qualquer valor do intervalo
+Unidade de observação: o dia. n = 620 dias medidos
+
+Regra de Sturges: k = 1 + 3,322 * log10(620) = 10 classes
+Amplitude de cada classe: 0.567 m
+
+   classe (m)  ponto médio  fi  fr (%)  Fi  Fr (%)
+[0.10 ; 0.67)        0.384  76   12.26  76   12.26
+[0.67 ; 1.23)        0.950  74   11.94 150   24.19
+[1.23 ; 1.80)        1.518 143   23.06 293   47.26
+[1.80 ; 2.37)        2.084 172   27.74 465   75.00
+[2.37 ; 2.94)        2.652  62   10.00 527   85.00
+[2.94 ; 3.50)        3.218  54    8.71 581   93.71
+[3.50 ; 4.07)        3.786  13    2.10 594   95.81
+[4.07 ; 4.64)        4.352  15    2.42 609   98.23
+[4.64 ; 5.20)        4.920   6    0.97 615   99.19
+[5.20 ; 5.77)        5.486   5    0.81 620  100.00
+
+Total: 620 dias
+
+==============================================================================
+ITEM 03   GRÁFICOS
+==============================================================================
+Gráfico 1 salvo: grafico_1_histograma_nivel.png
+   variável: nível do rio (contínua)   |   tipo: histograma
+Gráfico 2 salvo: grafico_2_barras_chuva_mensal.png
+   variável: chuva acumulada (contínua)   |   tipo: barras verticais
+Gráfico 3 salvo: grafico_3_barras_dias_alerta.png   (complementar)
+Gráfico 4 salvo: grafico_4_boxplot_nivel_ano.png   (complementar)
+
+==============================================================================
+ITEM 04   ANÁLISE UNIVARIADA 1 DE 2
+==============================================================================
+
+Variável: Nível diário do rio Jacupiranga
+Tipo: quantitativa contínua
+n = 620 observações
+
+   a) MEDIDAS DE TENDÊNCIA CENTRAL
+      Média ................. 1.8969 m
+      Mediana ............... 1.8750 m
+      Moda .................. 0.1400, 1.0400 m (2 valores empatados)
+      Classe modal .......... [1.80 ; 2.37) m, com fi = 172
+      Em variável contínua a classe modal informa mais do que a
+      moda pontual, porque o valor exato quase não se repete.
+
+   b) MEDIDAS DE DISPERSÃO
+      Máximo ................ 5.7700 m
+      Mínimo ................ 0.1000 m
+      Amplitude total ....... 5.6700 m
+      Variância ............. 1.1019 m²
+      Desvio padrão ......... 1.0497 m
+      Coef. de variação ..... 55.34 %
+      Leitura do CV ......... alta dispersão, série heterogênea
+
+   c) MEDIDAS SEPARATRIZES, QUARTIS
+      Q1, primeiro quartil .. 1.2500 m   (25 % dos dados abaixo)
+      Q2, segundo quartil ... 1.8750 m   (igual à mediana)
+      Q3, terceiro quartil .. 2.3625 m   (75 % dos dados abaixo)
+      Amplitude interquartil  1.1125 m
+
+   FORMA DA DISTRIBUIÇÃO
+      Coef. de assimetria de Pearson   +0.0627   (aproximadamente simétrica)
+      Cauda superior (máx - Q3) ...... 3.4075 m
+      Cauda inferior (Q1 - mín) ...... 1.1500 m
+      A cauda superior é bem mais longa: os valores extremos
+      ficam todos do lado alto, que é o lado do risco.
+
+==============================================================================
+ITEM 04   ANÁLISE UNIVARIADA 2 DE 2
+==============================================================================
+
+Variável: Dias por semana com o rio em 2,29 m ou acima
+Tipo: quantitativa discreta
+n = 80 observações
+
+   a) MEDIDAS DE TENDÊNCIA CENTRAL
+      Média ................. 1.8625 dias
+      Mediana ............... 0.0000 dias
+      Moda .................. 0.0000 dias
+
+   b) MEDIDAS DE DISPERSÃO
+      Máximo ................ 7.0000 dias
+      Mínimo ................ 0.0000 dias
+      Amplitude total ....... 7.0000 dias
+      Variância ............. 6.4998 dias²
+      Desvio padrão ......... 2.5495 dias
+      Coef. de variação ..... 136.88 %
+      Leitura do CV ......... alta dispersão, série heterogênea
+
+   c) MEDIDAS SEPARATRIZES, QUARTIS
+      Q1, primeiro quartil .. 0.0000 dias   (25 % dos dados abaixo)
+      Q2, segundo quartil ... 0.0000 dias   (igual à mediana)
+      Q3, terceiro quartil .. 3.0000 dias   (75 % dos dados abaixo)
+      Amplitude interquartil  3.0000 dias
+
+   FORMA DA DISTRIBUIÇÃO
+      Coef. de assimetria de Pearson   +2.1916   (assimétrica forte à direita)
+      Cauda superior (máx - Q3) ...... 4.0000 dias
+      Cauda inferior (Q1 - mín) ...... 0.0000 dias
+      A cauda superior é bem mais longa: os valores extremos
+      ficam todos do lado alto, que é o lado do risco.
+
+==============================================================================
+APOIO AO RELATÓRIO   frequência de excedência das cotas oficiais
+==============================================================================
+cota                  metros   dias    % dos dias medidos
+Atenção                 2.29    170                27.42%
+Alerta                  2.70    112                18.06%
+Emergência              3.10     77                12.42%
+Extravasamento          3.50     39                 6.29%
+
+Um rio acima da cota de extravasamento em mais do que uns poucos por
+cento dos dias não é plausível. O indício estatístico é de que as cotas
+publicadas pertencem a outro zero de régua, de uma estação anterior no
+mesmo local, e não ao posto 4F-042 que gerou esta série.
+
+==============================================================================
+APOIO AO RELATÓRIO   cobertura da medição, dias medidos por mês
+==============================================================================
+mês   1   2   3   4   5   6   7   8   9   10  11  12
+ano                                                 
+2024   0   0   0   0  21  30  31  29  30  31  25  31
+2025  31  28  31  29   6   1   0   0   0   0   0   0
+2026  14  15  25  11  31  30  31  31  30  31  17   0
+
+A cobertura é desigual: 2024 não tem janeiro a abril, que são os meses
+mais chuvosos, e 2025 praticamente só tem esses meses. Por isso o
+Gráfico 4 não pode ser lido como tendência de alta do rio ao longo dos
+anos: a diferença entre os anos é, em boa parte, diferença de cobertura.
+
+==============================================================================
+APOIO AO RELATÓRIO   variação do nível em 24 horas
+==============================================================================
+n = 619 variações diárias
+Média ................. +0.0038 m
+Desvio padrão ......... 0.3810 m
+Maior queda ........... -1.68 m
+Maior subida .......... +2.74 m
+Subidas de 0,30 m ou mais em 24 h: 58 dias (9.4 % dos dias)
+
+==============================================================================
+APOIO AO RELATÓRIO   chuva medida por ano
+==============================================================================
+ano     dias medidos  total (mm)   equivale a (mm/ano)
+2024             184         422                  838
+2025             365         974                  975
+2026             294        1248                 1550
+
+A referência climatológica do Vale do Ribeira é de 1.500 a 2.000 mm por
+ano. Os anos de 2024 e 2025 ficam muito abaixo disso, o que aponta falha
+do pluviômetro e não seca. O assunto está discutido no relatório.
+
+==============================================================================
+Tabelas salvas: tabela_frequencias_discreta.csv,
+                tabela_frequencias_continua.csv e medidas_descritivas.csv
+Gráficos salvos: grafico_1 a grafico_4, em PNG.
+==============================================================================
